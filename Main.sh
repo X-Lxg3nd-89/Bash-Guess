@@ -2,7 +2,7 @@
 num=$((RANDOM%100+1))
 play='y'
 echo "Guess a Random Number between 1 and 100:" 
-read -p "Guess a number: " INPUT
+INPUT=0
 while [ $play == 'y' ]; do
     while [ $INPUT -ne $num ]; do
         read -p "Guess a number: " INPUT
