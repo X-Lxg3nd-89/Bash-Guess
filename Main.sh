@@ -1,10 +1,28 @@
 #!/bin/bash
 num=$((RANDOM%100+1))
 play='y'
-echo "Guess a Random Number between 1 and 100:" 
+read -p "Enter Difficulty (1,2,3,4): " mode
+case $mode in
+    1)
+        lives=15
+        ;;
+    2)
+        lives=12
+        ;;
+    3)
+        lives=7
+        ;;
+    4)
+        lives=5
+        ;;
+    *)
+        "Invalid Command. Defaulting to 2"
+esac
+echo "Guess a Random Number between 1 and 100. You have $lives Lives. Each wrong guess removes one." 
 INPUT=0
+
 while [ $play == 'y' ]; do
-    while [ $INPUT -ne $num ]; do
+    while [ $INPUT -ne $num ] && [ $lives -gt 0 ]; do
         read -p "Guess a number: " INPUT
         i=$((i+1))
         diff=$((INPUT-num))
@@ -28,6 +46,9 @@ while [ $play == 'y' ]; do
             echo "Invalid Input"
         fi
     done
+    if [ $INPUT -ne $num ]; then
+        echo "You ran out of Lives!"
+    fi
     read -p "Play again? (y/n): " play
     if [ $play == 'y' ]; then
         num=$((RANDOM%100+1))
