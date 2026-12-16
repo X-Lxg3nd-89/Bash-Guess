@@ -5,6 +5,7 @@ streak=0
 read_dif() {
     i=0
     lives=15
+    hint1=1
     read -p "Enter Difficulty (1,2,3,4): " mode
     case $mode in
         1)
@@ -40,13 +41,29 @@ while [ $play == 'y' ]; do
         read -p "Guess a number: " INPUT
         case $INPUT in
             "hint")
-                check=$((num%2))
-                if [ $check -eq 1 ]; then
-                    echo "The Number is odd."
-                else
-                    echo "The Number is even."
-                fi
-                lives=$((lives-1))
+                case $hint1 in
+                    1)
+                        lives=$((lives-1))
+                        check=$((num%2))
+                        if [ $check -eq 1 ]; then
+                            echo "The Number is odd. $lives lives remaining."
+                        else
+                            echo "The Number is even. $lives lives remaining."
+                        fi
+                        hint1=$((hint1+1))
+                        ;;
+                    2)
+                        lives=$((lives-1))
+                        echo "The number is between $((num-25)) and $((num+25)). $lives lives remaining."
+                        hint1=$((hint1+1))
+                        ;;
+                    3)
+                        echo "Thats enough hints..."
+                        ;;
+                    *)
+                        echo "Error."
+                        ;;
+                esac
                 INPUT=0
                 continue
                 ;;
