@@ -1,6 +1,7 @@
 #!/bin/bash
 
 play='y'
+streak=0
 read_dif() {
     i=0
     lives=15
@@ -66,7 +67,8 @@ while [ $play == 'y' ]; do
                         echo "Too High!. $lives lives remaining."
                     fi
                 elif [ $INPUT -eq $num ]; then
-                    echo "You found the Correct number of $num , Congratulations! You did it in  $i Tries"
+                    streak=$((streak+1))
+                    echo "You found the Correct number of $num , Congratulations! You did it in  $i Tries. $streak Win Streak!"
                 else
                     echo "Invalid Input"
                 fi
@@ -74,7 +76,8 @@ while [ $play == 'y' ]; do
         esac
     done
     if [ $INPUT -ne $num ]; then
-        echo "You ran out of Lives!"
+        echo "You ran out of Lives! Streak reset to 0."
+        streak=0
     fi
     read -p "Play again? (y/n): " play
     if [ $play == 'y' ]; then
