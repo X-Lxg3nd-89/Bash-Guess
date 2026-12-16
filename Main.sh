@@ -31,7 +31,8 @@ read_dif() {
             range=200
             ;;
     esac
-    echo "Guess a Random Number between 1 and $range. You have $lives Lives. Each wrong guess removes one." 
+    echo "Guess a Random Number between 1 and $range. You have $lives Lives. Each wrong guess removes one. Type 'hint' for some clues but it will cost 1 life." 
+    num=40
 }
 read_dif
 INPUT=0
@@ -46,15 +47,20 @@ while [ $play == 'y' ]; do
                         lives=$((lives-1))
                         check=$((num%2))
                         if [ $check -eq 1 ]; then
-                            echo "The Number is odd. $lives lives remaining."
+                            echo "(The Number is odd. $lives lives remaining.)"
                         else
-                            echo "The Number is even. $lives lives remaining."
+                            echo "(The Number is even. $lives lives remaining.)"
                         fi
                         hint1=$((hint1+1))
                         ;;
                     2)
                         lives=$((lives-1))
-                        echo "The number is between $((num-25)) and $((num+25)). $lives lives remaining."
+                        near=$((range/4))
+                        if (( $num-$near<0 )); then
+                            echo "The number is between 0 and $((num+range/4)). $lives lives remaining."
+                        else
+                            echo "The number is between $((num-range/4)) and $((num+range/4)). $lives lives remaining."
+                        fi
                         hint1=$((hint1+1))
                         ;;
                     3)
@@ -68,11 +74,11 @@ while [ $play == 'y' ]; do
                 continue
                 ;;
             *[!0-9]*)
-                echo "Invalid Input"
+                echo "~Invalid Input"
                 INPUT=0
                 ;;
             "")
-                echo "Dont leave it empty!"
+                echo "--Dont leave it empty!"
                 INPUT=0
                 ;;
             *)
@@ -84,21 +90,21 @@ while [ $play == 'y' ]; do
                 fi
                 if [ $INPUT -lt $num ]; then 
                     if [ $mod -lt 11 ]; then
-                        echo " You are close. Go higher. $lives lives remaining."
+                        echo "-- You are close. Go higher. $lives lives remaining."
                     else
-                        echo "Too Low!. $lives lives remaining."
+                        echo "-- Too Low!. $lives lives remaining."
                     fi
                 elif [ $INPUT -gt $num ]; then
                     if [ $mod -lt 11 ]; then
-                        echo " You are close. Go lower. $lives lives remaining."
+                        echo "-- You are close. Go lower. $lives lives remaining."
                     else
-                        echo "Too High!. $lives lives remaining."
+                        echo "-- Too High!. $lives lives remaining."
                     fi
                 elif [ $INPUT -eq $num ]; then
                     streak=$((streak+1))
-                    echo "You found the Correct number of $num , Congratulations! You did it in  $i Tries. $streak Win Streak!"
+                    echo "##You found the Correct number of $num , Congratulations! You did it in  $i Tries. $streak Win Streak!"
                 else
-                    echo "Invalid Input"
+                    echo "~Invalid Input"
                 fi
                 ;;
         esac
