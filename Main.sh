@@ -38,8 +38,9 @@ while [ $play == 'y' ]; do
     while [ $INPUT -ne $num ] && [ $lives -gt 0 ]; do
         read -p "Guess a number: " INPUT
         case $INPUT in
-            [!0-9])
+            *[!0-9]*)
                 echo "Invalid Input"
+                INPUT=0
                 ;;
             "")
                 echo "Dont leave it empty!"
