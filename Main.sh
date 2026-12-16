@@ -3,29 +3,35 @@
 play='y'
 read_dif() {
     i=0
-    num=$((RANDOM%100+1))
+    lives=15
     read -p "Enter Difficulty (1,2,3,4): " mode
     case $mode in
         1)
-            lives=15
+
+            num=$((RANDOM%100+1))
+            range=100
             ;;
         2)
-            lives=12
+            num=$((RANDOM%200+1))
+            range=200
             ;;
         3)
-            lives=7
+            num=$((RANDOM%300+1))
+            range=300
             ;;
         4)
-            lives=5
+            num=$((RANDOM%500+1))
+            range=500
             ;;
         *)
             echo "Invalid Command. Defaulting to 2"
-            lives=12
+            num=$((RANDOM%200+1))
+            range=200
             ;;
     esac
+    echo "Guess a Random Number between 1 and $range. You have $lives Lives. Each wrong guess removes one." 
 }
 read_dif
-echo "Guess a Random Number between 1 and 100. You have $lives Lives. Each wrong guess removes one." 
 INPUT=0
 
 while [ $play == 'y' ]; do
