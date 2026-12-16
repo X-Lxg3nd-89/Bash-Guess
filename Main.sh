@@ -39,6 +39,17 @@ while [ $play == 'y' ]; do
     while [ $INPUT -ne $num ] && [ $lives -gt 0 ]; do
         read -p "Guess a number: " INPUT
         case $INPUT in
+            "hint")
+                check=$((num%2))
+                if [ $check -eq 1 ]; then
+                    echo "The Number is odd."
+                else
+                    echo "The Number is even."
+                fi
+                lives=$((lives-1))
+                INPUT=0
+                continue
+                ;;
             *[!0-9]*)
                 echo "Invalid Input"
                 INPUT=0
