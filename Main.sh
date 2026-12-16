@@ -32,7 +32,6 @@ read_dif() {
             ;;
     esac
     echo "Guess a Random Number between 1 and $range. You have $lives Lives. Each wrong guess removes one. Type 'hint' for some clues but it will cost 1 life." 
-    num=40
 }
 read_dif
 INPUT=0
@@ -42,34 +41,39 @@ while [ $play == 'y' ]; do
         read -p "Guess a number: " INPUT
         case $INPUT in
             "hint")
-                case $hint1 in
-                    1)
-                        lives=$((lives-1))
-                        check=$((num%2))
-                        if [ $check -eq 1 ]; then
-                            echo "(The Number is odd. $lives lives remaining.)"
-                        else
-                            echo "(The Number is even. $lives lives remaining.)"
-                        fi
-                        hint1=$((hint1+1))
-                        ;;
-                    2)
-                        lives=$((lives-1))
-                        near=$((range/4))
-                        if (( $num-$near<0 )); then
-                            echo "The number is between 0 and $((num+range/4)). $lives lives remaining."
-                        else
-                            echo "The number is between $((num-range/4)) and $((num+range/4)). $lives lives remaining."
-                        fi
-                        hint1=$((hint1+1))
-                        ;;
-                    3)
-                        echo "Thats enough hints..."
-                        ;;
-                    *)
-                        echo "Error."
-                        ;;
-                esac
+                if [ $lives -gt 1 ]; then
+                    case $hint1 in
+                        1)
+                            lives=$((lives-1))
+                            check=$((num%2))
+                            if [ $check -eq 1 ]; then
+                                echo "(The Number is odd. $lives lives remaining.)"
+                            else
+                                echo "(The Number is even. $lives lives remaining.)"
+                            fi
+                            hint1=$((hint1+1))
+                            ;;
+                        2)
+                            lives=$((lives-1))
+                            near=$((range/4))
+                            prox=$((num-near))
+                            if [ $prox -lt 0 ]; then
+                                echo "The number is between 0 and $((num+range/4)). $lives lives remaining."
+                            else
+                                echo "The number is between $((num-range/4)) and $((num+range/4)). $lives lives remaining."
+                            fi
+                            hint1=$((hint1+1))
+                            ;;
+                        3)
+                            echo "Thats enough hints..."
+                            ;;
+                        *)
+                            echo "Error."
+                            ;;
+                    esac
+                else
+                    echo "Only one life left..."
+                fi
                 INPUT=0
                 continue
                 ;;
