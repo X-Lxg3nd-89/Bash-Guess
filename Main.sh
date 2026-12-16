@@ -45,6 +45,11 @@ INPUT=0
 while [ "$play" == 'y' ]; do
     while [ $INPUT -ne $num ] && [ $lives -gt 0 ]; do
         read -p "${B}Guess a number: ${RE}" INPUT
+        if [ $lives -lt 9 ]; then
+            C=$'\033[1;31m'
+        else
+            C=$'\033[0;33m'
+        fi
         case $INPUT in
             "hint")
                 if [ $lives -gt 1 ]; then
@@ -53,9 +58,9 @@ while [ "$play" == 'y' ]; do
                             lives=$((lives-1))
                             check=$((num%2))
                             if [ $check -eq 1 ]; then
-                                echo "${Y}(The Number is odd. $lives lives remaining.)${RE}"
+                                echo "${Y}(The Number is odd.${C} $lives lives remaining.)${RE}"
                             else
-                                echo "${Y}(The Number is even. $lives lives remaining.)${RE}"
+                                echo "${Y}(The Number is even.${C} $lives lives remaining.)${RE}"
                             fi
                             hint1=$((hint1+1))
                             ;;
@@ -64,9 +69,9 @@ while [ "$play" == 'y' ]; do
                             near=$((range/4))
                             prox=$((num-near))
                             if [ $prox -lt 0 ]; then
-                                echo "${Y}The number is between 0 and $((num+range/4)). $lives lives remaining."
+                                echo "${Y}The number is between 0 and $((num+range/4)).${C} $lives lives remaining."
                             else
-                                echo "${Y}The number is between $((num-range/4)) and $((num+range/4)). $lives lives remaining."
+                                echo "${Y}The number is between $((num-range/4)) and $((num+range/4)).${C} $lives lives remaining."
                             fi
                             hint1=$((hint1+1))
                             ;;
@@ -100,15 +105,15 @@ while [ "$play" == 'y' ]; do
                 fi
                 if [ $INPUT -lt $num ]; then 
                     if [ $mod -lt 11 ]; then
-                        echo "${Y}-- You are close. Go higher. $lives lives remaining."
+                        echo "${Y}-- You are close. Go higher.${C} $lives lives remaining."
                     else
-                        echo "${Y}-- Too Low!. $lives lives remaining."
+                        echo "${Y}-- Too Low!.${C} $lives lives remaining."
                     fi
                 elif [ $INPUT -gt $num ]; then
                     if [ $mod -lt 11 ]; then
-                        echo "${Y}-- You are close. Go lower. $lives lives remaining."
+                        echo "${Y}-- You are close. Go lower.${C} $lives lives remaining."
                     else
-                        echo "${Y}-- Too High!. $lives lives remaining."
+                        echo "${Y}-- Too High!.${C} $lives lives remaining."
                     fi
                 elif [ $INPUT -eq $num ]; then
                     streak=$((streak+1))
