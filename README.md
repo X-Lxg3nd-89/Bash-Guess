@@ -27,3 +27,7 @@ chmod +x Main.sh
 ./Main.sh
 ```
 
+## REVIEWER'S NOTE
+
+I'm new to the bash programming language and shipped this project on day 2 of learning bash. Whenever i needed some function to work, its in my head but don't know how to write it in bash and look it up, learn it and apply it here. Due to the back and forth and testing things, The total tracked time may seem a bit high for only a simple amount of work but for me its a big accomplishment and this is the first project i've made. I've took time to polish it as best. Thank you.
+
